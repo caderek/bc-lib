@@ -1,0 +1,89 @@
+#require constants.bc
+#require arr-util.bc
+
+define void assert_true(x) {
+  if (x != 0) {
+    return
+  }
+
+  print "\nAssertion Error at assert_true(val), where:\n"
+  print "  x = ", x, "\n"
+  print "-> The value is not true. Expected non-zero, zero provided.\n\n"
+  halt
+}
+
+define void assert_false(x) {
+  if (x == 0) {
+    return
+  }
+
+  print "\nAssertion Error at assert_false(val), where:\n"
+  print "  x = ", x, "\n"
+  print "-> The value is not false. Expected zero, non-zero provided.\n\n"
+  halt
+}
+
+define void assert_equal(a, b) {
+  if (a == b) {
+    return
+  }
+
+  print "\nAssertion Error at assert_equal(a, val2), where:\n"
+  print "  a = ", a, "\n"
+  print "  b = ", b, "\n"
+  print "-> The values are not equal.\n\n"
+  halt
+}
+
+define void assert_equal_arr_range(*a[], *b[], from, to) {
+  auto i
+
+  for (i = from; i < to; i++) {
+    if (a[i] != b[i]) {
+      print "\nAssertion Error at assert_equal_arr(*a[], *b[], from, to), where:\n"
+      print "  a[]  = "
+      arr_print_range_inline(a[], from, to)
+      print "\n"
+      print "  b[]  = "
+      arr_print_range_inline(b[], from, to)
+      print "\n"
+      print "  from = ", from, "\n"
+      print "  to   = ", to, "\n"
+      print "-> The arrays are not equal at the index ", i, ": ", a[i], " != ", b[i], "\n\n"
+      halt
+    }
+  }
+}
+
+define void assert_equal_arr(*a[], *b[]) {
+  auto i, a_size, b_size
+
+  a_size = a[arr_size]
+  b_size = b[arr_size]
+
+  if (a_size != b_size) {
+    print "\nAssertion Error at assert_equal_arr(*a[], *b[]), where:\n"
+    print "  a[] = "
+    arr_print_inline(a[])
+    print "\n"
+    print "  b[] = "
+    arr_print_inline(b[])
+    print "\n"
+    print "-> The arrays are not of equal size: ", a_size, " vs ", b_size, " elements\n\n"
+    halt
+  }
+
+  for (i = 0; i < a_size; i++) {
+    if (a[i] != b[i]) {
+      print "\nAssertion Error at assert_equal_arr(*a[], *b[]), where:\n"
+      print "  a[] = "
+      arr_print_inline(a[])
+      print "\n"
+      print "  b[] = "
+      arr_print_inline(b[])
+      print "\n"
+      print "-> The arrays are not equal at the index ", i, ": ", a[i], " != ", b[i], "\n\n"
+      halt
+    }
+  }
+}

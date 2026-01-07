@@ -1,0 +1,339 @@
+# Environment constants, generated via 'limits' command
+
+const_bc_base_max = 2147483647
+const_bc_dim_max = 16777215
+const_bc_scale_max = 2147483647
+const_bc_string_max = 2147483647
+
+
+# Source: src/constants.bc
+
+s = scale
+scale = s + 2
+
+pi = 4 * a(1)
+e = e(1)
+
+scale = s
+s = 0
+
+arr_size = const_bc_dim_max
+
+
+# Source: src/arr-math.bc
+
+define void arr_add_range(*a[], *b[], *sum[], from, to) {
+  auto i
+
+  for (i = from; i < to; i++) {
+    sum[i] = a[i] + b[i]
+  }
+}
+
+define void arr_add(*a[], *b[], *sum[]) {
+  auto i
+
+  if (a[arr_size] != b[arr_size]) {
+    print "Size Error in arr_add(*a[], *b[], *sum[]), where:"
+    print "  a[]   = ", val1, "\n"
+    print "  b[]   = ", val2, "\n"
+    print "  sum[] = ", val2, "\n"
+    print " The arrays are not of equal size.\n\n"
+    halt
+  }
+
+  for (i = from; i < to; i++) {
+    sum[i] = a[i] + b[i]
+  }
+}
+
+define void arr_sub(*a[], *b[], *diff[], from, to) {
+  auto i
+
+  for (i = from; i < to; i++) {
+    sum[i] = a[i] - b[i]
+  }
+}
+
+
+# Source: src/math-basic.bc
+
+define sin(x) {
+  return s(x)
+}
+
+define cos(x) {
+  return c(x)
+}
+
+define atan(x) {
+  return a(x)
+}
+
+define pi() {
+  return 4 * atan(1)
+}
+
+define ln(x) {
+  return l(x)
+}
+
+define exp(x) {
+  return e(x)
+}
+
+define max(a, b) {
+  if (a > b) {
+    return a
+  }
+  
+  return b
+}
+
+define min(a, b) {
+  if (a < b) {
+    return a
+  }
+  
+  return b
+}
+
+define abs(x) {
+  if (x >= 0) {
+    return x
+  }
+
+  return -x
+}
+
+define int(x) {
+  auto s
+  s = scale
+  scale = 0
+  x /= 1
+  scale = s
+  return x
+}
+
+define ceil(x) {
+  auto as_int
+  as_int = int(x)
+
+  if (as_int < x) {
+    as_int += 1
+  }
+
+  return as_int
+}
+
+define floor(x) {
+  auto as_int
+  as_int = int(x)
+
+  if (as_int > x) {
+    as_int -= 1
+  }
+
+  return as_int
+}
+
+define round(x) {
+  return floor(x + 0.5)
+}
+
+
+# Source: src/arr-util.bc
+
+define arr_size(*arr[]) {
+  return arr[arr_size]
+}
+
+define void arr_fill_range(*arr[], from, to, num) {
+  auto i
+  for (i = from; i < to; i++) {
+    arr[i] = num
+  }
+}
+
+define void arr_fill(*arr[], num) {
+  arr_fill_range(arr[], 0, arr[arr_size], num)
+}
+
+define void arr_init_unsafe(*arr[], size) {
+  if (size > const_bc_dim_max) {
+    print "\nArray Creation Error at arr_fix(arr[], size), where:\n"
+    print "  arr  = [...]\n"
+    print "  size = ", size, "\n"
+    print "-> The array can have max ", const_bc_dim_max, " elements.\n\n"
+    halt
+  } 
+
+  arr[const_bc_dim_max] = size
+}
+
+define void arr_init(*arr[], size) {
+  auto max_size
+  max_size = max(size, arr[arr_size])
+  arr_init_unsafe(arr[], size)
+  arr_fill_range(arr[], 0, max_size, 0)
+}
+
+define void arr_range_step(*arr[], from, to, step) {
+  auto range_diff, i, size
+  range_diff = to - from
+
+  if (step == 0) {
+    print "\nRange Error at arr_range(*arr[], from, to, step), where:\n"
+    print "  arr[] = [...]\n"
+    print "  from  = ", from, "\n"
+    print "  to    = ", to, "\n"
+    print "  step  = ", step, "\n"
+    print "-> The range step cannot be zero.\n\n"
+    halt
+  }
+
+  if (range_diff == 0 || (from > to && step > 0) || (from < to && step < 0)) {
+    arr_init(arr[], 0)
+    return
+  }
+
+  size = int((abs(from - to) -1) / abs(step)) + 1
+  arr_init(arr[], size)
+
+  for (i = 0; i < size; i++) {
+    arr[i] = from + i * step
+  }
+}
+
+define void arr_range(*arr[], from, to) {
+  auto range_diff, step
+  range_diff = to - from
+
+  if (range_diff >= 0) {
+    step = 1
+  } else {
+    step = -1
+  }
+
+  arr_range_step(arr[], from, to, step)
+}
+
+define void arr_print_range(*arr[], from, to) {
+  auto i
+
+  if (to-from == 0) {
+    print "Array(", to-from, ") []\n"
+    return
+  }
+
+  print "Array(", to-from, ") [ "
+
+  for (i=from; i<to; i++) {
+    print arr[i], " "
+  }
+
+  print "]\n"
+}
+
+define void arr_print(*arr[]) {
+  arr_print_range(arr[], 0, arr[arr_size])
+}
+
+
+define void arr_print_range_inline(*arr[], from, to) {
+  print "Array(", to - from, ") [", arr[from], " ... ", arr[to-1], "]"
+}
+
+define void arr_print_inline(*arr[]) {
+  arr_print_range_inline(arr[], 0, arr[arr_size])
+}
+
+
+# Source: src/assert.bc
+
+define void assert_true(x) {
+  if (x != 0) {
+    return
+  }
+
+  print "\nAssertion Error at assert_true(val), where:\n"
+  print "  x = ", x, "\n"
+  print "-> The value is not true. Expected non-zero, zero provided.\n\n"
+  halt
+}
+
+define void assert_false(x) {
+  if (x == 0) {
+    return
+  }
+
+  print "\nAssertion Error at assert_false(val), where:\n"
+  print "  x = ", x, "\n"
+  print "-> The value is not false. Expected zero, non-zero provided.\n\n"
+  halt
+}
+
+define void assert_equal(a, b) {
+  if (a == b) {
+    return
+  }
+
+  print "\nAssertion Error at assert_equal(a, val2), where:\n"
+  print "  a = ", a, "\n"
+  print "  b = ", b, "\n"
+  print "-> The values are not equal.\n\n"
+  halt
+}
+
+define void assert_equal_arr_range(*a[], *b[], from, to) {
+  auto i
+
+  for (i = from; i < to; i++) {
+    if (a[i] != b[i]) {
+      print "\nAssertion Error at assert_equal_arr(*a[], *b[], from, to), where:\n"
+      print "  a[]  = "
+      arr_print_range_inline(a[], from, to)
+      print "\n"
+      print "  b[]  = "
+      arr_print_range_inline(b[], from, to)
+      print "\n"
+      print "  from = ", from, "\n"
+      print "  to   = ", to, "\n"
+      print "-> The arrays are not equal at the index ", i, ": ", a[i], " != ", b[i], "\n\n"
+      halt
+    }
+  }
+}
+
+define void assert_equal_arr(*a[], *b[]) {
+  auto i, a_size, b_size
+
+  a_size = a[arr_size]
+  b_size = b[arr_size]
+
+  if (a_size != b_size) {
+    print "\nAssertion Error at assert_equal_arr(*a[], *b[]), where:\n"
+    print "  a[] = "
+    arr_print_inline(a[])
+    print "\n"
+    print "  b[] = "
+    arr_print_inline(b[])
+    print "\n"
+    print "-> The arrays are not of equal size: ", a_size, " vs ", b_size, " elements\n\n"
+    halt
+  }
+
+  for (i = 0; i < a_size; i++) {
+    if (a[i] != b[i]) {
+      print "\nAssertion Error at assert_equal_arr(*a[], *b[]), where:\n"
+      print "  a[] = "
+      arr_print_inline(a[])
+      print "\n"
+      print "  b[] = "
+      arr_print_inline(b[])
+      print "\n"
+      print "-> The arrays are not equal at the index ", i, ": ", a[i], " != ", b[i], "\n\n"
+      halt
+    }
+  }
+}

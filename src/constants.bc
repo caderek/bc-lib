@@ -1,0 +1,22 @@
+# Constants assigned at build time based on `limits` command,
+# depend on the bc version, may differ from these example values:
+#
+# const_bc_base_max = 2147483647
+# const_bc_dim_max = 16777215
+# const_bc_scale_max = 2147483647
+# const_bc_string_max = 2147483647
+
+# Calculated constants
+# Increase the scale temporarily, to reduce rounding errors
+# for calculations using these constants
+s = scale
+scale = s + 2
+
+pi = 4 * a(1)
+e = e(1)
+
+scale = s
+s = 0
+
+# Aliases for most common constants:
+arr_size = const_bc_dim_max

@@ -1,0 +1,106 @@
+#require constants.bc
+#require math-basic.bc
+
+define arr_size(*arr[]) {
+  return arr[arr_size]
+}
+
+define void arr_fill_range(*arr[], from, to, num) {
+  auto i
+  for (i = from; i < to; i++) {
+    arr[i] = num
+  }
+}
+
+define void arr_fill(*arr[], num) {
+  arr_fill_range(arr[], 0, arr[arr_size], num)
+}
+
+define void arr_init_unsafe(*arr[], size) {
+  if (size > const_bc_dim_max) {
+    print "\nArray Creation Error at arr_fix(arr[], size), where:\n"
+    print "  arr  = [...]\n"
+    print "  size = ", size, "\n"
+    print "-> The array can have max ", const_bc_dim_max, " elements.\n\n"
+    halt
+  } 
+
+  arr[const_bc_dim_max] = size
+}
+
+define void arr_init(*arr[], size) {
+  auto max_size
+  max_size = max(size, arr[arr_size])
+  arr_init_unsafe(arr[], size)
+  arr_fill_range(arr[], 0, max_size, 0)
+}
+
+define void arr_range_step(*arr[], from, to, step) {
+  auto range_diff, i, size
+  range_diff = to - from
+
+  if (step == 0) {
+    print "\nRange Error at arr_range(*arr[], from, to, step), where:\n"
+    print "  arr[] = [...]\n"
+    print "  from  = ", from, "\n"
+    print "  to    = ", to, "\n"
+    print "  step  = ", step, "\n"
+    print "-> The range step cannot be zero.\n\n"
+    halt
+  }
+
+  if (range_diff == 0 || (from > to && step > 0) || (from < to && step < 0)) {
+    arr_init(arr[], 0)
+    return
+  }
+
+  size = int((abs(from - to) -1) / abs(step)) + 1
+  arr_init(arr[], size)
+
+  for (i = 0; i < size; i++) {
+    arr[i] = from + i * step
+  }
+}
+
+define void arr_range(*arr[], from, to) {
+  auto range_diff, step
+  range_diff = to - from
+
+  if (range_diff >= 0) {
+    step = 1
+  } else {
+    step = -1
+  }
+
+  arr_range_step(arr[], from, to, step)
+}
+
+define void arr_print_range(*arr[], from, to) {
+  auto i
+
+  if (to-from == 0) {
+    print "Array(", to-from, ") []\n"
+    return
+  }
+
+  print "Array(", to-from, ") [ "
+
+  for (i=from; i<to; i++) {
+    print arr[i], " "
+  }
+
+  print "]\n"
+}
+
+define void arr_print(*arr[]) {
+  arr_print_range(arr[], 0, arr[arr_size])
+}
+
+
+define void arr_print_range_inline(*arr[], from, to) {
+  print "Array(", to - from, ") [", arr[from], " ... ", arr[to-1], "]"
+}
+
+define void arr_print_inline(*arr[]) {
+  arr_print_range_inline(arr[], 0, arr[arr_size])
+}

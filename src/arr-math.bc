@@ -1,0 +1,34 @@
+#require constants.bc
+
+define void arr_add_range(*a[], *b[], *sum[], from, to) {
+  auto i
+
+  for (i = from; i < to; i++) {
+    sum[i] = a[i] + b[i]
+  }
+}
+
+define void arr_add(*a[], *b[], *sum[]) {
+  auto i
+
+  if (a[arr_size] != b[arr_size]) {
+    print "Size Error in arr_add(*a[], *b[], *sum[]), where:"
+    print "  a[]   = ", val1, "\n"
+    print "  b[]   = ", val2, "\n"
+    print "  sum[] = ", val2, "\n"
+    print " The arrays are not of equal size.\n\n"
+    halt
+  }
+
+  for (i = from; i < to; i++) {
+    sum[i] = a[i] + b[i]
+  }
+}
+
+define void arr_sub(*a[], *b[], *diff[], from, to) {
+  auto i
+
+  for (i = from; i < to; i++) {
+    sum[i] = a[i] - b[i]
+  }
+}

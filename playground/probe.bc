@@ -1,0 +1,54 @@
+arr_init(d[], 20)
+arr_fill(d[], 7)
+arr_print(d[])
+
+arr_init_unsafe(d[], 6)
+arr_fill(d[], 0)
+arr_print(d[])
+#arr_range_step(a[], 0, 10, 0)
+
+arr_init(a[], 10)
+arr_init(b[], 11)
+arr_fill(b[], 2)
+a[4] = 7
+
+arr_range_step(a[], -10, 10, 1)
+arr_print(a[])
+arr_range_step(b[], 0, 10, 2)
+arr_print(b[])
+arr_range_step(c[], 0, 10, 3)
+arr_print(c[])
+arr_range_step(d[], 0, 10, 4)
+arr_print(d[])
+arr_range_step(e[], 0, 10, 5)
+arr_print(e[])
+
+arr_range_step(a1[], 10, -10, -1)
+arr_print(a1[])             
+arr_range_step(b1[], 10, 0, -2)
+arr_print(b1[])             
+arr_range_step(c1[], 10, 0, -3)
+arr_print(c1[])             
+arr_range_step(d1[], 10, 0, -4)
+arr_print(d1[])             
+arr_range_step(e1[], 10, 0, -5)
+arr_print(e1[])
+
+y[1] = 5
+#assert_equal_arr_range(y[], z[], 0, 10)
+arr_range(a[], 0, 10)
+arr_range(b[], 0, -10)
+arr_fill(b[], 7)
+arr_print(a[])
+arr_print(b[])
+
+arr_init(z[], 0)
+arr_print(z[])
+
+print "Add set, get, push, pop, slice, etc - basic array methods (maybe immutable first)\n"
+print "Maybe set and get are not needed, what should happen if one gets or sets outside of current array size?\n"
+print "Are the arrays fixed size or dynamic lists in this concept?\n"
+print "Idea: reserve a second to last index, to store maginc number that if set means that the array is initialized!\n"
+print "Or use -1 instead of 0 for the size of the initialized array of the length 0??\n"
+
+quit

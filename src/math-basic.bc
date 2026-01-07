@@ -1,0 +1,84 @@
+#require constants.bc
+
+define sin(x) {
+  return s(x)
+}
+
+define cos(x) {
+  return c(x)
+}
+
+define atan(x) {
+  return a(x)
+}
+
+define pi() {
+  return 4 * atan(1)
+}
+
+define ln(x) {
+  return l(x)
+}
+
+define exp(x) {
+  return e(x)
+}
+
+define max(a, b) {
+  if (a > b) {
+    return a
+  }
+  
+  return b
+}
+
+define min(a, b) {
+  if (a < b) {
+    return a
+  }
+  
+  return b
+}
+
+define abs(x) {
+  if (x >= 0) {
+    return x
+  }
+
+  return -x
+}
+
+define int(x) {
+  auto s
+  s = scale
+  scale = 0
+  x /= 1
+  scale = s
+  return x
+}
+
+define ceil(x) {
+  auto as_int
+  as_int = int(x)
+
+  if (as_int < x) {
+    as_int += 1
+  }
+
+  return as_int
+}
+
+define floor(x) {
+  auto as_int
+  as_int = int(x)
+
+  if (as_int > x) {
+    as_int -= 1
+  }
+
+  return as_int
+}
+
+define round(x) {
+  return floor(x + 0.5)
+}
